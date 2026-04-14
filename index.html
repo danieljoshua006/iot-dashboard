@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IoT Temperature Dashboard</title>
+
+    <meta http-equiv="refresh" content="10">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f5f5;
+        }
+        .card {
+            border-radius: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">🌡️ Smart Temperature Monitoring</h2>
+
+    <div class="row text-center">
+
+        <div class="col-md-4">
+            <div class="card shadow p-3">
+                <h4>Temperature</h4>
+                <h2 id="temp">-- °C</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-3">
+                <h4>Humidity</h4>
+                <h2 id="hum">-- %</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-3">
+                <h4>Fan Status</h4>
+                <h2 id="status">--</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-5">
+        <h4 class="text-center">📊 Live Graph</h4>
+
+        <iframe width="100%" height="400"
+        src="https://thingspeak.com/channels/3340311/charts/1">
+        </iframe>
+    </div>
+
+</div>
+
+<script>
+fetch("https://api.thingspeak.com/channels/3340311/feeds.json?results=1")
+.then(response => response.json())
+.then(data => {
+    let feed = data.feeds[0];
+
+    let temp = feed.field1;
+    let hum = feed.field2;
+    let status = feed.field3;
+
+    document.getElementById("temp").innerHTML = temp + " °C";
+    document.getElementById("hum").innerHTML = hum + " %";
+
+    if (status == 1) {
+        document.getElementById("status").innerHTML = "ON 🔴";
+    } else {
+        document.getElementById("status").innerHTML = "OFF 🟢";
+    }
+});
+</script>
+
+</body>
+</html>
